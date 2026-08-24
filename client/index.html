@@ -1,23 +1,73 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Own AI</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuChat - Talk to PDFs</title>
     <script src="app.js" defer></script>
     <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <h1>OWN AI</h1>
-    <form id="pdf_form">
-        <input type="file" id="file-input" name="file" accept=".pdf">
-        <button type="submit">Upload</button>
-    </form>
+    <div id="app-container">
+        <!-- Sidebar -->
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-file-pdf pdf-logo"></i>
+                <h1>DocuChat</h1>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-cloud-arrow-up"></i> Upload Document</h3>
+                <form id="pdf_form">
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="file-input" name="file" accept=".pdf">
+                        <label for="file-input" class="custom-file-upload">
+                            <i class="fa-solid fa-file-arrow-up"></i> Choose PDF
+                        </label>
+                        <div id="file-name" class="file-name-display">No file chosen</div>
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fa-solid fa-upload"></i> Upload</button>
+                </form>
+                <div id="upload-status" class="status-message"></div>
+            </div>
+            
+            <div class="sidebar-section history-section">
+                <div class="section-header">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> History</h3>
+                    <button id="get_history" class="btn-secondary btn-icon"><i class="fa-solid fa-sync"></i> Refresh</button>
+                </div>
+                <div id="history"></div>
+            </div>
+        </aside>
 
-    <p id ="answer"></p>
-    <form id="text_form">
-        <input type="text" id="text_query" required>
-        <button type="submit" >Query</button>
-    </form>
-    <button id="get_history">History</button>
-    <div id="history"></div>
+        <!-- Main Chat Area -->
+        <main id="chat-container">
+            <header class="chat-header">
+                <div class="active-pdf-info">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span id="active-pdf-name">No active document uploaded</span>
+                </div>
+            </header>
+            
+            <div id="chat-messages">
+                <div class="welcome-message">
+                    <i class="fa-solid fa-robot welcome-icon"></i>
+                    <h2>Welcome to DocuChat!</h2>
+                    <p>Upload a PDF document in the sidebar to start asking questions. I will read through the document and provide you with contextual answers.</p>
+                </div>
+            </div>
+            
+            <div id="answer" style="display: none;"></div> <!-- Hidden fallback element for app.js reference if needed -->
+
+            <div class="chat-input-wrapper">
+                <form id="text_form">
+                    <input type="text" id="text_query" placeholder="Ask something about the uploaded PDF..." required autocomplete="off">
+                    <button type="submit" class="btn-send"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </main>
+    </div>
 </body>
 </html>

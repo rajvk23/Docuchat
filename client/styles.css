@@ -1,109 +1,402 @@
-/* Reset for better cross-browser compatibility */
+/* Custom properties for color palette */
+:root {
+    --bg-primary: #121212;
+    --bg-secondary: #1a1a1a;
+    --bg-tertiary: #2a2a2a;
+    --border-color: #333333;
+    --text-main: #e0e0e0;
+    --text-muted: #888888;
+    --text-light: #ffffff;
+    --primary-color: #007bff;
+    --primary-hover: #0056b3;
+    --success-color: #28a745;
+    --chat-user-bg: #007bff;
+    --chat-ai-bg: #2a2a2a;
+    --sidebar-width: 320px;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: sans-serif;
-  }
-  
-  /* Global styling */
-  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+}
+
+#app-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Sidebar Styling */
+#sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    background-color: #222; /* Dark background */
-    color: #ddd; /* Off-white text */
-  }
-  
-  h1 {
-    font-size: 2.5rem; /* Adjust slightly for desired size */
-    font-weight: 400;
-    text-align: center;
-    margin: 2rem 0; /* Adjust based on spacing preference */
-    color: #fff; /* White title */
-  }
-  
-  /* Form styling */
-  form {
+    padding: 1.5rem;
+    overflow-y: auto;
+}
+
+.sidebar-header {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    margin: 0 auto;
-    gap: 1rem; /* Adjust spacing between form elements */
-  }
-  
-  #pdf_form, #text_form {
-    width: 400px; /* Adjust form width if desired */
-    padding: 1rem;
-    border: 1px solid #333;
-    border-radius: 5px;
-    background-color: #333;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  }
-  
-  #file-input, #text_query {
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pdf-logo {
+    font-size: 2rem;
+    color: #ff4d4d;
+}
+
+.sidebar-header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.sidebar-section {
+    margin-bottom: 2rem;
+}
+
+.sidebar-section h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* File Upload custom styling */
+.file-upload-wrapper {
     width: 100%;
-    padding: 0.5rem;
-    font-size: 1rem;
-    border: 1px solid #333;
-    border-radius: 3px;
-    background-color: #444;
-    color: #eee;
-  }
-  
-  button {
-    padding: 0.5rem 1rem;
-    font-size: 1rem;
-    border: none;
-    border-radius: 3px;
-    background-color: #007bff; /* Primary blue button */
-    color: #fff;
+    margin-bottom: 0.75rem;
+}
+
+#file-input {
+    display: none; /* Hide default input */
+}
+
+.custom-file-upload {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--bg-tertiary);
+    border: 1px dashed var(--border-color);
+    border-radius: 6px;
     cursor: pointer;
-    transition: background-color 0.2s ease-in-out;
-  }
-  
-  button:hover {
-    background-color: #0069d9; /* Darken primary blue on hover */
-  }
-  
-  /* Text query button (if needed) */
-  #query {
-    margin-top: 1rem;
-  }
-  
-  /* Output (answer) styling */
-  #answer {
-    font-size: 1rem;
-    line-height: 1.5;
-    margin: 1rem 0;
-    padding: 1rem;
-    border: 1px solid #333;
-    border-radius: 5px;
-    background-color: #444; /* Dark background for output */
-    color: #eee;
-  }
-  
-  /* History styling */
-  #history {
+    color: var(--text-main);
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+}
+
+.custom-file-upload:hover {
+    border-color: var(--primary-color);
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+.file-name-display {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    text-align: center;
+    word-break: break-all;
+}
+
+/* Buttons */
+button, .btn-primary, .btn-secondary {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--bg-tertiary);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--border-color);
+    color: var(--text-light);
+}
+
+.btn-icon {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+}
+
+/* Status Message */
+.status-message {
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+.status-message.success {
+    color: var(--success-color);
+}
+
+.status-message.error {
+    color: #ff4d4d;
+}
+
+/* History Section */
+.history-section {
+    flex-grow: 1;
     display: flex;
     flex-direction: column;
-    padding: 1rem;
-    border: 1px solid #333;
-    border-radius: 5px;
-    overflow-y: auto; /* Make overflow scroll */
-    max-height: 200px; /* Adjust max-height as needed */
-    background-color: #333;
-  }
-  
-  #history > div {
-    margin-bottom: 0.5rem;
-    border-bottom: 1px solid #333;
+    min-height: 0; /* Important for flex child scrolling */
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.section-header h3 {
+    margin-bottom: 0;
+}
+
+#history {
+    flex-grow: 1;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: #161616;
     padding: 0.5rem;
-    color: #eee;
-  }
-  
-  /* Optional media query for smaller screens */
-  @media (max-width: 768px) {
-    /* Adjust styling for smaller screens here */
-  }
-  
+}
+
+#history > div {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+#history > div strong {
+    color: var(--text-light);
+}
+
+/* Chat Area Styling */
+#chat-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-primary);
+    height: 100vh;
+}
+
+.chat-header {
+    height: 60px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+}
+
+.active-pdf-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+.active-pdf-info i {
+    color: #ff4d4d;
+}
+
+#chat-messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Welcome Message card */
+.welcome-message {
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+    padding: 3rem 2rem;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.welcome-icon {
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.welcome-message h2 {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.welcome-message p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* Chat bubble styling */
+.message-bubble {
+    max-width: 75%;
+    padding: 0.9rem 1.2rem;
+    border-radius: 12px;
+    line-height: 1.5;
+    font-size: 0.98rem;
+    word-break: break-word;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.message-bubble.user {
+    align-self: flex-end;
+    background-color: var(--chat-user-bg);
+    color: var(--text-light);
+    border-bottom-right-radius: 2px;
+}
+
+.message-bubble.ai {
+    align-self: flex-start;
+    background-color: var(--chat-ai-bg);
+    color: var(--text-main);
+    border-bottom-left-radius: 2px;
+    border: 1px solid var(--border-color);
+}
+
+.message-bubble.system {
+    align-self: center;
+    background-color: transparent;
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.9rem;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Spinner for thinking state */
+.spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--text-muted);
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Input Area styling */
+.chat-input-wrapper {
+    padding: 1.5rem 2rem;
+    background-color: var(--bg-primary);
+}
+
+#text_form {
+    display: flex;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 0.4rem 0.5rem 0.4rem 1.2rem;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: border-color 0.2s ease;
+}
+
+#text_form:focus-within {
+    border-color: var(--primary-color);
+}
+
+#text_query {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-main);
+    font-size: 1rem;
+    padding: 0.5rem 0;
+}
+
+#text_query::placeholder {
+    color: var(--text-muted);
+}
+
+.btn-send {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.btn-send:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-send i {
+    font-size: 0.95rem;
+    margin-left: 2px; /* Visual centering adjustment for paper-plane */
+}

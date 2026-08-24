@@ -1,0 +1,30 @@
+# Virtual environment
+server/venv/
+venv/
+
+# Environment variables (credentials)
+server/.env
+.env
+
+# SQLite databases
+server/queries.db
+queries.db
+
+# Local uploads
+server/uploads/
+uploads/
+
+# Python cache files
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Vector database cache
+**/chroma/
+chroma_db/
+
+# IDE configuration
+.vscode/
+.idea/
